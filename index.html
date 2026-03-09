@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Question Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family: 'DancingScript',cursive;
+background-size:cover;
+background-position:center;
+transition: background-image 1.5s ease-in-out;
+}
+
+/* Question Box */
+
+.questionBox{
+background:rgba(255,255,255,0.9);
+padding:40px;
+border-radius:20px;
+text-align:center;
+transition:0.6s;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+input{
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+margin-top:15px;
+border:none;
+background:#ff5e78;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#ff3b5c;
+}
+
+/* vanish animation */
+
+.hide{
+opacity:0;
+transform:scale(0.7);
+}
+
+/* letter screen */
+
+#letterScreen{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background-size:cover;
+background-position:center;
+animation:fadeIn 1s;
+}
+
+.letter{
+background:rgba(255,255,255,0.9);
+padding:30px;
+border-radius:15px;
+font-size:20px;
+text-align:center;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="questionScreen">
+
+<div class="questionBox" id="box">
+
+<h2 id="question"></h2>
+
+<input id="answer" placeholder="Type your answer">
+
+<br>
+
+<button onclick="check()">Submit</button>
+
+</div>
+
+</div>
+
+<div id="letterScreen">
+
+<div class="letter" id="letterText"></div>
+
+<button onclick="nextQuestion()">Next Question</button>
+
+</div>
+
+<script>
+
+/* QUESTIONS */
+
+let questions = [
+
+{
+q:"THE DAY WE FIRST MET  ?",
+a:"2 july 2025",
+letter:"THE DAY I MET YOU I COULDN'T HAVE IMAGINED THAT OUR LOVE WOULD BLOSSOM INTO WHAT IT's BECOME TODAY💖💞🎀",
+bg:"Background.jpg"
+},
+
+{
+q:"THE DAY WE ST DATING?",
+a:"10 july 2025",
+letter:"BESTEST DAY OF MY LIFE💌🎀💖. YOU BECOME THE MOST PRECIOUS PERSON OF MY LIFE IN VERY SHORT SPAN OF TIME🫶🏼💞💗  ",
+bg:"background2.jpg"
+},
+
+{
+q:"MY FAV DAY ?",
+a:"14 august 2009",
+letter:"IF YOU GUSSED AT FIRST 🫶🏼IF NOT NVM💗OFC IT's YOUR BDAY BHUDDHU🥹🎀 MY FAV DAY 💖💞🎀",
+bg:"background3.jpg"
+},
+
+{
+q:"MY FAV COLOR? 🥹EVERYTHING MINE IS YOUR SO YK ",
+a:"lavender",
+letter:"YUPPPPPP IT's LAVENDER 🫶🏼🎀. I'M ALL YOURS ND MY EVERYTHING YOURS MA'AM💗",
+bg:"background4.jpg"
+}
+
+];
+
+let current = 0;
+
+/* set first question + background */
+
+document.getElementById("question").innerText = questions[current].q;
+
+document.body.style.backgroundImage =
+"url(" + questions[current].bg + ")";
+
+/* CHECK ANSWER */
+
+function check(){
+
+let user =
+document.getElementById("answer").value.toLowerCase().trim();
+
+if(user === questions[current].a){
+
+document.getElementById("box").classList.add("hide");
+
+setTimeout(showLetter,600);
+
+}
+else{
+
+alert("Wrong answer. Try again.");
+
+}
+
+}
+
+/* SHOW LETTER */
+
+function showLetter(){
+
+document.getElementById("questionScreen").style.display="none";
+
+let letterScreen=document.getElementById("letterScreen");
+
+letterScreen.style.display="flex";
+
+letterScreen.style.backgroundImage=
+"url("+questions[current].bg+")";
+
+document.getElementById("letterText").innerText=
+questions[current].letter;
+
+}
+
+/* NEXT QUESTION */
+
+function nextQuestion(){
+
+current++;
+
+if(current < questions.length){
+
+document.getElementById("questionScreen").style.display="flex";
+
+document.getElementById("letterScreen").style.display="none";
+
+document.getElementById("box").classList.remove("hide");
+
+document.getElementById("question").innerText=
+questions[current].q;
+
+document.getElementById("answer").value="";
+
+document.body.style.backgroundImage=
+"url("+questions[current].bg+")";
+
+}
+else{
+
+document.body.innerHTML =
+"<h1 style='color:white'>HAPYYYYYYYYYYY 8 MONTHS OF RELATIONSHIP ANIVERSEY MY GIRL🎀 i LOVEEEEEEE YOUUUUU SOOOO MUCHHHH 💗💞💖🎀</h1>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
